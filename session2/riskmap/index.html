@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIE401 Ethical Risk Map</title>
+<meta name="description" content="Map the ethical risks of one use of AI in your own setting, for AIE401 Session 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#003E66; --teal:#57B29F; --cyan:#008DA5; --dteal:#004451; --lteal:#99D0C5; --mint:#E4F2EE; --mint2:#F1F8F6; --ink:#1F2A33; --muted:#4F5D66; --line:#D5E2E5; --bg:#F4F7F8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Montserrat", "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+a { color: var(--cyan); }
+:focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 6px #ffdd00; }
+.top { background: var(--navy); color: #fff; padding: 28px 20px 26px; position: relative; }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--teal), var(--cyan)); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.top .wrap { padding: 0; }
+.kick { font-size: .78rem; font-weight: 700; letter-spacing: .14em; color: var(--lteal); text-transform: uppercase; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 6px 0 6px; line-height: 1.15; }
+.top p { margin: 0; color: #dfeef0; max-width: 680px; }
+.card { background: #fff; border-radius: 16px; padding: 22px; margin: 18px 0; box-shadow: 0 1px 2px rgba(0,30,50,.06), 0 4px 14px rgba(0,30,50,.07); }
+h2 { color: var(--navy); font-size: 1.25rem; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+h2::before { content: ""; width: 6px; height: 22px; background: var(--teal); border-radius: 3px; }
+label { font-weight: 700; font-size: .9rem; color: var(--navy); display: block; margin-bottom: 4px; }
+input[type=text], input[type=email] { width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--navy); border-radius: 10px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+.scale div { background: var(--mint2); border-radius: 10px; padding: 10px 12px; font-size: .85rem; }
+.scale b { display: block; color: var(--navy); }
+.area-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pill { font-size: .75rem; font-weight: 700; background: var(--mint); color: var(--dteal); border-radius: 999px; padding: 3px 10px; }
+.task { padding: 14px 0; border-top: 1px solid var(--line); }
+.task p { margin: 0 0 8px; }
+.task .n { color: var(--cyan); font-weight: 800; margin-right: 6px; }
+.task .eg { color: var(--muted); font-size: .85rem; }
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.opts button { font: inherit; font-size: .85rem; font-weight: 700; padding: 10px 6px; border-radius: 10px; border: 2px solid var(--navy); background: #fff; color: var(--ink); cursor: pointer; }
+.opts button:hover { background: var(--mint); }
+.opts button[aria-pressed="true"][data-v="0"] { background: #fbe9e7; border-color: #b3261e; }
+.opts button[aria-pressed="true"][data-v="1"] { background: #fff3d6; border-color: #8a5a00; }
+.opts button[aria-pressed="true"][data-v="2"] { background: #e1f4ea; border-color: #1f7a4d; }
+.progress { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+.progress .wrap { display: flex; align-items: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+.track { flex: 1; height: 10px; background: var(--mint); border-radius: 99px; overflow: hidden; }
+.track span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--cyan)); transition: width .3s; }
+.btn { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 12px 18px; background: var(--navy); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.alt { background: var(--teal); }
+.btn.ghost { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.hidden { display: none !important; }
+.res-top { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: center; }
+.big { width: 180px; height: 180px; border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--navy); }
+.big b { font-size: 2.6rem; display: block; line-height: 1; }
+.big span { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.bars .b { display: grid; grid-template-columns: 1fr 52px; gap: 10px; align-items: center; margin: 10px 0; }
+.bars .lab { font-weight: 700; font-size: .9rem; color: var(--navy); margin-bottom: 4px; }
+.bars .track { height: 14px; }
+.bars .pc { font-weight: 800; color: var(--navy); text-align: right; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cols ul { margin: 6px 0 0; padding-left: 20px; }
+.cols li { margin: 4px 0; font-size: .9rem; }
+.box-ok { background: #e1f4ea; border-radius: 12px; padding: 14px 16px; }
+.box-dev { background: #fff3d6; border-radius: 12px; padding: 14px 16px; }
+.box-ok h3, .box-dev h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+.small { font-size: .82rem; color: var(--muted); }
+.logos { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 18px 0 26px; margin-top: 10px; }
+.logos img { height: 44px; width: auto; }
+.print-only { display: none; }
+.rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center; margin-bottom: 10px; }
+.rg h3 { color: var(--navy); margin: 10px 0 0; font-size: 1rem; }
+.rg p { margin: 2px 0 0; }
+.rg .big { margin: 0 auto; width: 150px; height: 150px; }
+.rg .big b { font-size: 2.1rem; }
+.conf-c { background: var(--mint); }
+.tagai { font-size: .7rem; font-weight: 800; background: var(--navy); color: #fff; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
+details.all { margin-top: 12px; }
+details.all summary { cursor: pointer; font-weight: 700; color: var(--cyan); }
+details.all ul { columns: 2; font-size: .85rem; padding-left: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.chip { font-size: .75rem; font-weight: 700; background: var(--mint); color: var(--dteal); border-radius: 999px; padding: 3px 10px; }
+textarea { width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--navy); border-radius: 10px; resize: vertical; }
+.q { margin: 14px 0; }
+.conf { grid-template-columns: repeat(5, 1fr); }
+.conf button[aria-pressed="true"] { background: var(--mint); border-color: var(--teal); }
+.ans h3 { font-size: .95rem; color: var(--navy); margin: 12px 0 2px; }
+.ans p { margin: 0; white-space: pre-wrap; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 18px; font-size: .9rem; }
+.meta b { color: var(--navy); display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 680px) { .rings { grid-template-columns: 1fr; } .res-top, .cols { grid-template-columns: 1fr; } .opts, .scale { grid-template-columns: 1fr; } .big { margin: 0 auto; } }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print, .progress, #intro, #form, #open { display: none !important; }
+  .print-only { display: block; }
+  .card { box-shadow: none; border: 1px solid var(--line); padding: 14px; margin: 10px 0; break-inside: avoid; }
+  .top { padding: 16px 14px; }
+  .logos img { height: 34px; }
+  .big { width: 140px; height: 140px; }
+  .card.flow { break-inside: auto; }
+  .cols { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cols li { font-size: 8.5pt; margin: 2px 0; }
+  .bars .b { margin: 4px 0; }
+  .res-top { grid-template-columns: 160px 1fr; }
+  .rg .big { width: 110px; height: 110px; } .rg .big b { font-size: 1.5rem; }
+}
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mini { display: block; font-size: .78rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.q { margin: 14px 0; }
+textarea { width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--navy); border-radius: 10px; resize: vertical; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 18px; font-size: .9rem; }
+.meta b { color: var(--navy); display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.heat-wrap { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: stretch; }
+.ylab { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-weight: 800; color: var(--navy); font-size: .85rem; }
+.xlab { text-align: center; font-weight: 800; color: var(--navy); font-size: .85rem; margin: 6px 0 0 34px; }
+.heat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cell { min-height: 92px; border-radius: 10px; padding: 8px; display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; }
+.cell.lo { background: #e1f4ea; } .cell.md { background: #fff3d6; } .cell.hi { background: #fbe0dd; }
+.cell .chip { background: #fff; border-radius: 999px; padding: 3px 9px; font-size: .74rem; font-weight: 700; color: var(--navy); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+ol.prio { margin: 0; padding-left: 22px; }
+ol.prio li { padding: 10px 0; border-top: 1px solid var(--line); }
+ol.prio li:first-child { border-top: 0; }
+ol.prio p { margin: 4px 0 0; white-space: pre-wrap; }
+.ph { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ph strong { color: var(--navy); }
+.tag { font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 3px 10px; }
+.tag.hi { background: #fbe0dd; color: #8c1d18; } .tag.md { background: #fff3d6; color: #6b4600; } .tag.lo { background: #e1f4ea; color: #1f6040; }
+.opts { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 680px) { .two { grid-template-columns: 1fr; } .opts { grid-template-columns: repeat(3, 1fr) !important; } }
+@media print { #intro, #form { display: none !important; } .cell { min-height: 70px; } }
+.lvls { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.lvb { font: inherit; text-align: left; border: 2px solid var(--navy); border-radius: 12px; background: #fff; padding: 10px; cursor: pointer; }
+.lvb b { display: block; color: var(--navy); font-size: .9rem; margin-bottom: 4px; } .lvb span { font-size: .78rem; color: var(--muted); }
+.lvb[aria-pressed="true"] { background: var(--mint); border-color: var(--teal); }
+.aias .lab { font-weight: 700; font-size: .9rem; color: var(--navy); margin-bottom: 6px; }
+.al { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; font-size: .85rem; color: var(--muted); }
+.al b { width: 26px; height: 26px; border-radius: 6px; background: var(--mint); color: var(--navy); display: grid; place-items: center; flex: none; }
+.al.on { background: var(--navy); color: #fff; } .al.on b { background: var(--teal); color: #fff; } .al.on strong { color: #fff; }
+.al strong { color: var(--navy); }
+@media (max-width: 760px) { .lvls { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kick">AIE401 Artificial Intelligence for Educators, Session 2</div>
+    <h1>Ethical Risk Map</h1>
+    <p>Map the ethical risks of one use of AI in your own setting. Rate how likely and how serious each risk is, note what you would do about it, then print or download your map.</p>
+  </div>
+</header>
+
+<div class="progress no-print" id="bar"><div class="wrap"><strong id="count" aria-live="polite">0 of 9</strong><div class="track"><span id="fill"></span></div><button class="btn" id="go" disabled>See my risk map</button></div></div>
+
+<main class="wrap">
+  <section class="card" id="intro">
+    <h2>About you and the AI use</h2>
+    <div class="fields">
+      <div><label for="nm">Your name</label><input type="text" id="nm" autocomplete="name"></div>
+      <div><label for="org">Institution</label><input type="text" id="org" autocomplete="organization"></div>
+      <div><label for="role">Your role, subject or area</label><input type="text" id="role" placeholder="For example, Level 3 Business tutor"></div>
+    </div>
+    <div class="q"><label for="use">Which use of AI are you mapping?</label>
+      <textarea id="use" rows="2" placeholder="For example, using AI to draft written feedback on Level 3 assignments"></textarea></div>
+    <p style="margin:12px 0 4px">For each risk, choose how <b>likely</b> it is and how serious the <b>impact</b> would be, then note what is in place or what you would do. Be honest: a high risk you have noticed is more useful than a low one you have assumed.</p>
+    <div class="scale">
+      <div><b>Low</b>Unlikely, or little harm if it happens</div>
+      <div><b>Medium</b>Possible, with some harm to learners or staff</div>
+      <div><b>High</b>Likely, or serious harm if it happens</div>
+    </div>
+    <p class="small" style="margin-top:12px">Your answers stay in this browser. Nothing is sent anywhere. Keep it anonymous: no learner names or personal data.</p>
+  </section>
+
+  <div id="form"></div>
+
+  <section id="results" class="hidden">
+    <div class="card"><h2>About this map</h2><div class="meta" id="meta"></div></div>
+    <div class="card">
+      <h2>Your risk map</h2>
+      <div class="heat-wrap">
+        <div class="ylab">Impact</div>
+        <div class="heat" id="heat"></div>
+      </div>
+      <div class="xlab">Likelihood</div>
+      <p class="small" style="margin-top:10px">Risks in the top right need action first. Bottom left can usually be monitored.</p>
+    </div>
+    <div class="card flow">
+      <h2>Your priorities</h2>
+      <ol class="prio" id="prio"></ol>
+    </div>
+    <div class="card no-print">
+      <h2>Save your map</h2>
+      <div class="row">
+        <button class="btn" id="print">Print or save as PDF</button>
+        <button class="btn ghost" id="file">Download as a file</button>
+        <button class="btn ghost" id="edit">Change my answers</button>
+        <button class="btn ghost" id="reset">Start again</button>
+      </div>
+      <p class="small">To download a PDF, choose Print or save as PDF, then pick Save as PDF as the printer. Keep your map, it feeds your Critical SWOT Reflection and your action research.</p>
+    </div>
+  </section>
+
+  <p class="small">Risk areas drawn from the AIE401 Session 2 content on the ethics of AI in education.</p>
+  <div class="logos">
+    <img src="../../assets/logos/logo_bfc_group.png" alt="B&amp;FC Group">
+    <img src="../../assets/logos/logo_bfc_college.png" alt="Blackpool and The Fylde College">
+    <img src="../../assets/logos/soc.png" alt="Blackpool School of Computing">
+    <img src="../../assets/logos/logo_iot.png" alt="Lancashire and Cumbria Institute of Technology">
+  </div>
+</main>
+
+<script>
+const RISKS = [
+  ["Bias and fairness", "Could the AI treat some learners less fairly, for example by language, culture, disability or background?"],
+  ["Transparency", "Would learners and colleagues know AI was used, and could you explain how it reached its output?"],
+  ["Data privacy and protection", "Could personal, sensitive or confidential data end up in the tool, or be stored or reused?"],
+  ["Intellectual property", "Could it reuse others' work without credit, or put your own or your learners' work at risk?"],
+  ["Environmental impact", "Is the energy and resource cost proportionate to the benefit?"],
+  ["Equity and access", "Do all learners and staff have fair access to the tool, the device and the skills to use it?"],
+  ["Human oversight", "Is a person with subject knowledge checking every output before it affects a learner?"],
+  ["Academic integrity", "Could it make it harder to know whose work, learning or judgement you are assessing?"],
+  ["Over reliance and deskilling", "Could staff or learners lose skills or judgement by leaning on AI too much?"]
+];
+const LV = ["Low", "Medium", "High"];
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const $ = id => document.getElementById(id);
+let R = store.get("aie401-rm") || {};
+const FIELDS = ["nm", "org", "role", "use"];
+FIELDS.forEach(id => { const v = store.get("aie401-rm-" + id); if (v) $(id).value = v; $(id).oninput = () => store.set("aie401-rm-" + id, $(id).value); });
+const val = id => $(id).value.trim();
+const esc = t => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+function build() {
+  let html = `<section class="card"><div class="area-h"><h2>Rate each risk</h2><span class="pill">9 risk areas</span></div>`;
+  RISKS.forEach((r, i) => {
+    const a = R[i] || {};
+    html += `<div class="task" role="group" aria-labelledby="r${i}"><p id="r${i}"><span class="n">${i + 1}.</span><strong>${r[0]}</strong><br><span class="eg">${r[1]}</span></p>
+      <div class="two"><div><span class="mini">Likelihood</span><div class="opts" data-i="${i}" data-k="l">${LV.map((l, v) => `<button type="button" data-v="${v}" aria-pressed="${a.l === v}">${l}</button>`).join("")}</div></div>
+      <div><span class="mini">Impact</span><div class="opts" data-i="${i}" data-k="m">${LV.map((l, v) => `<button type="button" data-v="${v}" aria-pressed="${a.m === v}">${l}</button>`).join("")}</div></div></div>
+      <label class="mini" for="n${i}" style="margin-top:8px">What is in place, or what would you do?</label><textarea id="n${i}" rows="2">${esc(a.n || "")}</textarea></div>`;
+  });
+  html += `<div class="row" style="margin-top:14px"><button class="btn" id="go2" disabled>See my risk map</button><span class="small" id="left"></span></div></section>`;
+  $("form").innerHTML = html;
+  $("form").querySelectorAll(".opts button").forEach(b => b.onclick = () => {
+    const g = b.parentNode, i = +g.dataset.i, k = g.dataset.k;
+    R[i] = R[i] || {}; R[i][k] = +b.dataset.v; store.set("aie401-rm", R);
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); count();
+  });
+  RISKS.forEach((_, i) => $("n" + i).oninput = e => { R[i] = R[i] || {}; R[i].n = e.target.value; store.set("aie401-rm", R); });
+  $("go2").onclick = results;
+  count();
+}
+function done(i) { return R[i] && R[i].l !== undefined && R[i].m !== undefined; }
+function count() {
+  const n = RISKS.filter((_, i) => done(i)).length;
+  $("count").textContent = n + " of 9"; $("fill").style.width = (n / 9 * 100) + "%";
+  $("go").disabled = $("go2").disabled = n < 9;
+  $("left").textContent = n < 9 ? (9 - n) + " risks still to rate" : "";
+}
+const score = i => (R[i].l + 1) * (R[i].m + 1);
+const band = s => s >= 6 ? "High priority" : s >= 3 ? "Medium priority" : "Monitor";
+function results() {
+  const meta = [["Name", val("nm") || "Not given"], ["Institution", val("org") || "Not given"], ["Role, subject or area", val("role") || "Not given"],
+                ["Completed", new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })], ["AI use mapped", val("use") || "Not given"]];
+  $("meta").innerHTML = meta.map((m, k) => `<div${k === 4 ? ' style="grid-column:1/-1"' : ""}><b>${m[0]}</b>${esc(m[1])}</div>`).join("");
+  let h = "";
+  for (let m = 2; m >= 0; m--) for (let l = 0; l <= 2; l++) {
+    const s = (l + 1) * (m + 1), cls = s >= 6 ? "hi" : s >= 3 ? "md" : "lo";
+    const items = RISKS.map((r, i) => [r, i]).filter(x => R[x[1]].l === l && R[x[1]].m === m);
+    h += `<div class="cell ${cls}" aria-label="Likelihood ${LV[l]}, impact ${LV[m]}">${items.map(x => `<span class="chip">${x[1] + 1}. ${x[0][0]}</span>`).join("")}</div>`;
+  }
+  $("heat").innerHTML = h;
+  const order = RISKS.map((_, i) => i).sort((a, b) => score(b) - score(a) || a - b);
+  $("prio").innerHTML = order.map(i => `<li><div class="ph"><strong>${RISKS[i][0]}</strong><span class="tag ${score(i) >= 6 ? "hi" : score(i) >= 3 ? "md" : "lo"}">${band(score(i))}</span></div>
+    <span class="small">Likelihood ${LV[R[i].l]}, impact ${LV[R[i].m]}</span><p>${esc((R[i].n || "").trim() || "No action noted yet.")}</p></li>`).join("");
+  ["intro", "form", "bar"].forEach(id => $(id).classList.add("hidden")); $("results").classList.remove("hidden");
+  scrollTo(0, 0);
+}
+function text() {
+  let t = `AIE401 Ethical Risk Map\n\nName: ${val("nm") || "Not given"}\nInstitution: ${val("org") || "Not given"}\nRole, subject or area: ${val("role") || "Not given"}\nAI use mapped: ${val("use") || "Not given"}\nDate: ${new Date().toLocaleDateString("en-GB")}\n\n`;
+  RISKS.map((_, i) => i).sort((a, b) => score(b) - score(a) || a - b).forEach(i => {
+    t += `${RISKS[i][0]}: likelihood ${LV[R[i].l]}, impact ${LV[R[i].m]} (${band(score(i))})\n  ${(R[i].n || "").trim() || "No action noted yet."}\n\n`;
+  });
+  return t;
+}
+$("go").onclick = results;
+$("print").onclick = () => print();
+$("file").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text()], { type: "text/plain" })); a.download = "AIE401 Ethical Risk Map, " + (val("nm") || "my map") + ".txt"; document.body.appendChild(a); a.click(); a.remove(); };
+$("edit").onclick = () => { ["intro", "form", "bar"].forEach(id => $(id).classList.remove("hidden")); $("results").classList.add("hidden"); };
+$("reset").onclick = () => { if (!confirm("Clear all your answers and start again?")) return; R = {}; store.set("aie401-rm", R); FIELDS.forEach(id => { $(id).value = ""; store.set("aie401-rm-" + id, ""); }); build(); $("edit").onclick(); scrollTo(0, 0); };
+build();
+</script>
+</body>
+</html>

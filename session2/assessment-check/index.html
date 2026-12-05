@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIE401 Assessment AI Resilience Check</title>
+<meta name="description" content="Critique one assessment for AI resilience, for AIE401 Session 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#003E66; --teal:#57B29F; --cyan:#008DA5; --dteal:#004451; --lteal:#99D0C5; --mint:#E4F2EE; --mint2:#F1F8F6; --ink:#1F2A33; --muted:#4F5D66; --line:#D5E2E5; --bg:#F4F7F8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Montserrat", "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+a { color: var(--cyan); }
+:focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 6px #ffdd00; }
+.top { background: var(--navy); color: #fff; padding: 28px 20px 26px; position: relative; }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--teal), var(--cyan)); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.top .wrap { padding: 0; }
+.kick { font-size: .78rem; font-weight: 700; letter-spacing: .14em; color: var(--lteal); text-transform: uppercase; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 6px 0 6px; line-height: 1.15; }
+.top p { margin: 0; color: #dfeef0; max-width: 680px; }
+.card { background: #fff; border-radius: 16px; padding: 22px; margin: 18px 0; box-shadow: 0 1px 2px rgba(0,30,50,.06), 0 4px 14px rgba(0,30,50,.07); }
+h2 { color: var(--navy); font-size: 1.25rem; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+h2::before { content: ""; width: 6px; height: 22px; background: var(--teal); border-radius: 3px; }
+label { font-weight: 700; font-size: .9rem; color: var(--navy); display: block; margin-bottom: 4px; }
+input[type=text], input[type=email] { width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--navy); border-radius: 10px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.scale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+.scale div { background: var(--mint2); border-radius: 10px; padding: 10px 12px; font-size: .85rem; }
+.scale b { display: block; color: var(--navy); }
+.area-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pill { font-size: .75rem; font-weight: 700; background: var(--mint); color: var(--dteal); border-radius: 999px; padding: 3px 10px; }
+.task { padding: 14px 0; border-top: 1px solid var(--line); }
+.task p { margin: 0 0 8px; }
+.task .n { color: var(--cyan); font-weight: 800; margin-right: 6px; }
+.task .eg { color: var(--muted); font-size: .85rem; }
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.opts button { font: inherit; font-size: .85rem; font-weight: 700; padding: 10px 6px; border-radius: 10px; border: 2px solid var(--navy); background: #fff; color: var(--ink); cursor: pointer; }
+.opts button:hover { background: var(--mint); }
+.opts button[aria-pressed="true"][data-v="0"] { background: #fbe9e7; border-color: #b3261e; }
+.opts button[aria-pressed="true"][data-v="1"] { background: #fff3d6; border-color: #8a5a00; }
+.opts button[aria-pressed="true"][data-v="2"] { background: #e1f4ea; border-color: #1f7a4d; }
+.progress { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+.progress .wrap { display: flex; align-items: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+.track { flex: 1; height: 10px; background: var(--mint); border-radius: 99px; overflow: hidden; }
+.track span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--cyan)); transition: width .3s; }
+.btn { font: inherit; font-weight: 700; border: 0; border-radius: 12px; padding: 12px 18px; background: var(--navy); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.alt { background: var(--teal); }
+.btn.ghost { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.hidden { display: none !important; }
+.res-top { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: center; }
+.big { width: 180px; height: 180px; border-radius: 50%; display: grid; place-items: center; text-align: center; color: var(--navy); }
+.big b { font-size: 2.6rem; display: block; line-height: 1; }
+.big span { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.bars .b { display: grid; grid-template-columns: 1fr 52px; gap: 10px; align-items: center; margin: 10px 0; }
+.bars .lab { font-weight: 700; font-size: .9rem; color: var(--navy); margin-bottom: 4px; }
+.bars .track { height: 14px; }
+.bars .pc { font-weight: 800; color: var(--navy); text-align: right; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cols ul { margin: 6px 0 0; padding-left: 20px; }
+.cols li { margin: 4px 0; font-size: .9rem; }
+.box-ok { background: #e1f4ea; border-radius: 12px; padding: 14px 16px; }
+.box-dev { background: #fff3d6; border-radius: 12px; padding: 14px 16px; }
+.box-ok h3, .box-dev h3 { margin: 0; font-size: 1rem; color: var(--navy); }
+.small { font-size: .82rem; color: var(--muted); }
+.logos { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--line); padding: 18px 0 26px; margin-top: 10px; }
+.logos img { height: 44px; width: auto; }
+.print-only { display: none; }
+.rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center; margin-bottom: 10px; }
+.rg h3 { color: var(--navy); margin: 10px 0 0; font-size: 1rem; }
+.rg p { margin: 2px 0 0; }
+.rg .big { margin: 0 auto; width: 150px; height: 150px; }
+.rg .big b { font-size: 2.1rem; }
+.conf-c { background: var(--mint); }
+.tagai { font-size: .7rem; font-weight: 800; background: var(--navy); color: #fff; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
+details.all { margin-top: 12px; }
+details.all summary { cursor: pointer; font-weight: 700; color: var(--cyan); }
+details.all ul { columns: 2; font-size: .85rem; padding-left: 20px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.chip { font-size: .75rem; font-weight: 700; background: var(--mint); color: var(--dteal); border-radius: 999px; padding: 3px 10px; }
+textarea { width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--navy); border-radius: 10px; resize: vertical; }
+.q { margin: 14px 0; }
+.conf { grid-template-columns: repeat(5, 1fr); }
+.conf button[aria-pressed="true"] { background: var(--mint); border-color: var(--teal); }
+.ans h3 { font-size: .95rem; color: var(--navy); margin: 12px 0 2px; }
+.ans p { margin: 0; white-space: pre-wrap; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 18px; font-size: .9rem; }
+.meta b { color: var(--navy); display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 680px) { .rings { grid-template-columns: 1fr; } .res-top, .cols { grid-template-columns: 1fr; } .opts, .scale { grid-template-columns: 1fr; } .big { margin: 0 auto; } }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print, .progress, #intro, #form, #open { display: none !important; }
+  .print-only { display: block; }
+  .card { box-shadow: none; border: 1px solid var(--line); padding: 14px; margin: 10px 0; break-inside: avoid; }
+  .top { padding: 16px 14px; }
+  .logos img { height: 34px; }
+  .big { width: 140px; height: 140px; }
+  .card.flow { break-inside: auto; }
+  .cols { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cols li { font-size: 8.5pt; margin: 2px 0; }
+  .bars .b { margin: 4px 0; }
+  .res-top { grid-template-columns: 160px 1fr; }
+  .rg .big { width: 110px; height: 110px; } .rg .big b { font-size: 1.5rem; }
+}
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mini { display: block; font-size: .78rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.q { margin: 14px 0; }
+textarea { width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--navy); border-radius: 10px; resize: vertical; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 18px; font-size: .9rem; }
+.meta b { color: var(--navy); display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.heat-wrap { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: stretch; }
+.ylab { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-weight: 800; color: var(--navy); font-size: .85rem; }
+.xlab { text-align: center; font-weight: 800; color: var(--navy); font-size: .85rem; margin: 6px 0 0 34px; }
+.heat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cell { min-height: 92px; border-radius: 10px; padding: 8px; display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; }
+.cell.lo { background: #e1f4ea; } .cell.md { background: #fff3d6; } .cell.hi { background: #fbe0dd; }
+.cell .chip { background: #fff; border-radius: 999px; padding: 3px 9px; font-size: .74rem; font-weight: 700; color: var(--navy); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+ol.prio { margin: 0; padding-left: 22px; }
+ol.prio li { padding: 10px 0; border-top: 1px solid var(--line); }
+ol.prio li:first-child { border-top: 0; }
+ol.prio p { margin: 4px 0 0; white-space: pre-wrap; }
+.ph { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ph strong { color: var(--navy); }
+.tag { font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 3px 10px; }
+.tag.hi { background: #fbe0dd; color: #8c1d18; } .tag.md { background: #fff3d6; color: #6b4600; } .tag.lo { background: #e1f4ea; color: #1f6040; }
+.opts { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 680px) { .two { grid-template-columns: 1fr; } .opts { grid-template-columns: repeat(3, 1fr) !important; } }
+@media print { #intro, #form { display: none !important; } .cell { min-height: 70px; } }
+.lvls { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.lvb { font: inherit; text-align: left; border: 2px solid var(--navy); border-radius: 12px; background: #fff; padding: 10px; cursor: pointer; }
+.lvb b { display: block; color: var(--navy); font-size: .9rem; margin-bottom: 4px; } .lvb span { font-size: .78rem; color: var(--muted); }
+.lvb[aria-pressed="true"] { background: var(--mint); border-color: var(--teal); }
+.aias .lab { font-weight: 700; font-size: .9rem; color: var(--navy); margin-bottom: 6px; }
+.al { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; font-size: .85rem; color: var(--muted); }
+.al b { width: 26px; height: 26px; border-radius: 6px; background: var(--mint); color: var(--navy); display: grid; place-items: center; flex: none; }
+.al.on { background: var(--navy); color: #fff; } .al.on b { background: var(--teal); color: #fff; } .al.on strong { color: #fff; }
+.al strong { color: var(--navy); }
+@media (max-width: 760px) { .lvls { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kick">AIE401 Artificial Intelligence for Educators, Session 2</div>
+    <h1>Assessment AI Resilience Check</h1>
+    <p>Critique one live assessment for how well it holds up in an AI enabled world. Set the level of AI use you intend, answer eight questions, and get redesign ideas you can print or download.</p>
+  </div>
+</header>
+
+<div class="progress no-print" id="bar"><div class="wrap"><strong id="count" aria-live="polite">0 of 9</strong><div class="track"><span id="fill"></span></div><button class="btn" id="go" disabled>See my check</button></div></div>
+
+<main class="wrap">
+  <section class="card" id="intro">
+    <h2>The assessment</h2>
+    <div class="fields">
+      <div><label for="nm">Your name</label><input type="text" id="nm" autocomplete="name"></div>
+      <div><label for="ttl">Assessment title</label><input type="text" id="ttl" placeholder="For example, Unit 4 written report"></div>
+      <div><label for="lvl">Level and subject</label><input type="text" id="lvl" placeholder="For example, Level 3 Business"></div>
+      <div><label for="fmt">Format</label><input type="text" id="fmt" placeholder="For example, 1,500 word essay"></div>
+    </div>
+    <p class="small" style="margin-top:12px">Your answers stay in this browser. Nothing is sent anywhere. Use your own assessment design only, never real learner work.</p>
+  </section>
+
+  <div id="form"></div>
+
+  <section id="results" class="hidden">
+    <div class="card"><h2>About this assessment</h2><div class="meta" id="meta"></div></div>
+    <div class="card">
+      <h2>Your resilience check</h2>
+      <div class="res-top">
+        <div class="big" id="ring"><div><b id="ov">0%</b><span id="lv"></span></div></div>
+        <div><div class="aias" id="aias"></div></div>
+      </div>
+    </div>
+    <div class="card flow">
+      <div class="cols">
+        <div class="box-ok"><h3>Already working for you</h3><ul id="ok"></ul></div>
+        <div class="box-dev"><h3>Redesign ideas</h3><ul id="dev"></ul></div>
+      </div>
+      <h3 style="color:var(--navy);margin:16px 0 4px;font-size:1rem">Your redesign notes</h3>
+      <p id="notes" style="white-space:pre-wrap;margin:0"></p>
+    </div>
+    <div class="card no-print">
+      <h2>Save your check</h2>
+      <div class="row">
+        <button class="btn" id="print">Print or save as PDF</button>
+        <button class="btn ghost" id="file">Download as a file</button>
+        <button class="btn ghost" id="edit">Change my answers</button>
+        <button class="btn ghost" id="reset">Start again</button>
+      </div>
+      <p class="small">To download a PDF, choose Print or save as PDF, then pick Save as PDF as the printer.</p>
+    </div>
+  </section>
+
+  <p class="small">AI use levels based on Perkins, M., Furze, L., Roe, J. and MacVaugh, J. (2024) The Artificial Intelligence Assessment Scale (AIAS). See <a href="https://aiassessmentscale.com">aiassessmentscale.com</a>.</p>
+  <div class="logos">
+    <img src="../../assets/logos/logo_bfc_group.png" alt="B&amp;FC Group">
+    <img src="../../assets/logos/logo_bfc_college.png" alt="Blackpool and The Fylde College">
+    <img src="../../assets/logos/soc.png" alt="Blackpool School of Computing">
+    <img src="../../assets/logos/logo_iot.png" alt="Lancashire and Cumbria Institute of Technology">
+  </div>
+</main>
+
+<script>
+const AIAS = [["No AI", "The assessment is completed entirely without AI."],
+  ["AI planning", "AI can be used for planning, ideas and research, not in the final work."],
+  ["AI collaboration", "AI can help complete the task, with the learner critically evaluating and editing it."],
+  ["Full AI", "AI can be used throughout, with the learner directing it to meet the task."],
+  ["AI exploration", "AI is used creatively to solve the task or explore new approaches."]];
+const QS = [
+  ["Could a learner use AI to produce a passing response quickly, with little understanding?", "Make the task depend on something AI cannot supply, such as the learner's own context, data or decisions.", true],
+  ["Does the task rely on the learner's own context, practice, data or experience?", "Anchor the task in the learner's own setting, a local case, or data they collected themselves."],
+  ["Is the learning process visible, through drafts, logs, checkpoints or reflection?", "Add checkpoints, a process log or annotated drafts, so you assess how the work developed."],
+  ["Is there a live or spoken element, such as a viva, presentation or discussion?", "Add a short viva, presentation or recorded walkthrough where learners explain their choices."],
+  ["Are the rules on AI use clear to learners, for example using the AI Assessment Scale?", "State the permitted level of AI use clearly in the brief, with examples of what is and is not allowed."],
+  ["Do learners declare how they used AI?", "Add a short AI use declaration, saying which tools were used, for what, and how outputs were checked."],
+  ["Does it assess the skill or understanding, not only the final product?", "Shift some marks to reasoning, judgement and reflection, not only the finished artefact."],
+  ["Could you recognise the learner's own voice and judgement in the work?", "Build in personal reflection or justification that only the learner could write."]
+];
+const OPT = ["No", "Partly", "Yes"];
+const GOOD = ["AI cannot easily produce a passing response", "It relies on the learner's own context, practice or data", "The learning process is visible",
+  "It includes a live or spoken element", "The rules on AI use are clear", "Learners declare their AI use", "It assesses skill and understanding, not only the product",
+  "The learner's own voice and judgement are recognisable"];
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const $ = id => document.getElementById(id);
+let A = store.get("aie401-ac") || {};
+const FIELDS = ["nm", "ttl", "lvl", "fmt"];
+FIELDS.forEach(id => { const v = store.get("aie401-ac-" + id); if (v) $(id).value = v; $(id).oninput = () => store.set("aie401-ac-" + id, $(id).value); });
+const val = id => $(id).value.trim();
+const esc = t => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+function build() {
+  let h = `<section class="card"><div class="area-h"><h2>Intended level of AI use</h2><span class="pill">AI Assessment Scale</span></div><p class="small" style="margin-top:0">Which level should this assessment allow?</p><div class="lvls" role="group" aria-label="Intended level of AI use">`;
+  AIAS.forEach((a, i) => h += `<button type="button" class="lvb" data-a="${i}" aria-pressed="${A.a === i}"><b>${i + 1}. ${a[0]}</b><span>${a[1]}</span></button>`);
+  h += `</div></section><section class="card"><div class="area-h"><h2>Eight resilience questions</h2><span class="pill">Answer honestly</span></div>`;
+  QS.forEach((q, i) => {
+    h += `<div class="task" role="group" aria-labelledby="q${i}"><p id="q${i}"><span class="n">${i + 1}.</span><strong>${q[0]}</strong></p><div class="opts">` +
+      OPT.map((l, v) => `<button type="button" data-i="${i}" data-v="${v}" aria-pressed="${A[i] === v}">${l}</button>`).join("") + `</div></div>`;
+  });
+  h += `<div class="q"><label for="nt">Your redesign notes</label><textarea id="nt" rows="4" placeholder="What would you change, and why?"></textarea></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="go2" disabled>See my check</button><span class="small" id="left"></span></div></section>`;
+  $("form").innerHTML = h;
+  $("nt").value = A.nt || ""; $("nt").oninput = e => { A.nt = e.target.value; store.set("aie401-ac", A); };
+  $("form").querySelectorAll(".lvb").forEach(b => b.onclick = () => { A.a = +b.dataset.a; store.set("aie401-ac", A); $("form").querySelectorAll(".lvb").forEach(x => x.setAttribute("aria-pressed", x === b)); count(); });
+  $("form").querySelectorAll(".opts button").forEach(b => b.onclick = () => {
+    A[+b.dataset.i] = +b.dataset.v; store.set("aie401-ac", A);
+    b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); count();
+  });
+  $("go2").onclick = results; count();
+}
+function count() {
+  const n = QS.filter((_, i) => A[i] !== undefined).length + (A.a !== undefined ? 1 : 0);
+  $("count").textContent = n + " of 9"; $("fill").style.width = (n / 9 * 100) + "%";
+  $("go").disabled = $("go2").disabled = n < 9; $("left").textContent = n < 9 ? (9 - n) + " still to answer" : "";
+}
+const pts = i => QS[i][2] ? 2 - A[i] : A[i];
+function pct() { return Math.round(QS.reduce((s, _, i) => s + pts(i), 0) / 16 * 100); }
+const level = p => p >= 75 ? "Resilient" : p >= 50 ? "Partly resilient" : "Vulnerable";
+function results() {
+  const p = pct();
+  $("ov").textContent = p + "%"; $("lv").textContent = level(p);
+  $("ring").style.background = `conic-gradient(var(--teal) 0 ${p}%, var(--mint) ${p}% 100%)`;
+  $("ring").firstElementChild.style.cssText = "background:#fff;width:76%;height:76%;border-radius:50%;display:grid;place-content:center";
+  $("aias").innerHTML = `<div class="lab">Intended level of AI use</div>` + AIAS.map((a, i) => `<div class="al${A.a === i ? " on" : ""}"><b>${i + 1}</b><span><strong>${a[0]}</strong> ${a[1]}</span></div>`).join("");
+  const good = QS.map((_, i) => i).filter(i => pts(i) === 2), weak = QS.map((_, i) => i).filter(i => pts(i) < 2).sort((x, y) => pts(x) - pts(y));
+  $("ok").innerHTML = good.length ? good.map(i => `<li>${GOOD[i]}</li>`).join("") : "<li>Nothing fully in place yet, and that is the point of the check.</li>";
+  $("dev").innerHTML = weak.length ? weak.map(i => `<li>${QS[i][1]}</li>`).join("") : "<li>This assessment is already well designed for an AI enabled world.</li>";
+  $("notes").textContent = (A.nt || "").trim() || "No notes added.";
+  const meta = [["Name", val("nm") || "Not given"], ["Assessment", val("ttl") || "Not given"], ["Level and subject", val("lvl") || "Not given"], ["Format", val("fmt") || "Not given"],
+                ["Completed", new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })]];
+  $("meta").innerHTML = meta.map(m => `<div><b>${m[0]}</b>${esc(m[1])}</div>`).join("");
+  ["intro", "form", "bar"].forEach(id => $(id).classList.add("hidden")); $("results").classList.remove("hidden"); scrollTo(0, 0);
+}
+function text() {
+  let t = `AIE401 Assessment AI Resilience Check\n\nName: ${val("nm") || "Not given"}\nAssessment: ${val("ttl") || "Not given"}\nLevel and subject: ${val("lvl") || "Not given"}\nFormat: ${val("fmt") || "Not given"}\nDate: ${new Date().toLocaleDateString("en-GB")}\n\nIntended level of AI use: ${A.a + 1}, ${AIAS[A.a][0]}\nResilience: ${pct()}% (${level(pct())})\n\n`;
+  QS.forEach((q, i) => t += `${i + 1}. ${q[0]} ${OPT[A[i]]}\n`);
+  t += `\nRedesign ideas\n`; QS.forEach((q, i) => { if (pts(i) < 2) t += `- ${q[1]}\n`; });
+  t += `\nRedesign notes\n${(A.nt || "").trim() || "No notes added."}\n`;
+  return t;
+}
+$("go").onclick = results; $("print").onclick = () => print();
+$("file").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text()], { type: "text/plain" })); a.download = "AIE401 Assessment Resilience Check, " + (val("ttl") || "my assessment") + ".txt"; document.body.appendChild(a); a.click(); a.remove(); };
+$("edit").onclick = () => { ["intro", "form", "bar"].forEach(id => $(id).classList.remove("hidden")); $("results").classList.add("hidden"); };
+$("reset").onclick = () => { if (!confirm("Clear all your answers and start again?")) return; A = {}; store.set("aie401-ac", A); FIELDS.forEach(id => { $(id).value = ""; store.set("aie401-ac-" + id, ""); }); build(); $("edit").onclick(); scrollTo(0, 0); };
+build();
+</script>
+</body>
+</html>
