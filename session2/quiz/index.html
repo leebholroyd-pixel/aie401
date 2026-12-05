@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIE401 Quiz, AI Ethics: Fact or Fiction?</title>
+<meta name="description" content="Ten quick questions on AI ethics, policy and integrity, for AIE401 Session 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#003E66;--teal:#57B29F;--cyan:#008DA5;--dteal:#004451;--lteal:#99D0C5;--mint:#E4F2EE;--ink:#1F2A33;--muted:#4F5D66;--line:#D5E2E5;--bg:#F4F7F8}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Montserrat","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 6px #ffdd00}
+.top{background:var(--navy);color:#fff;padding:26px 20px 24px;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--teal),var(--cyan))}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}.top .wrap{padding:0}
+.kick{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--lteal);text-transform:uppercase}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:6px 0;line-height:1.15}
+.top p{margin:0;color:#dfeef0}
+.card{background:#fff;border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 1px 2px rgba(0,30,50,.06),0 4px 14px rgba(0,30,50,.07)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;color:var(--cyan);font-size:.9rem}
+.track{height:10px;background:var(--mint);border-radius:99px;overflow:hidden;margin:10px 0 18px}
+.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--cyan));transition:width .3s}
+.q{font-size:clamp(1.15rem,3vw,1.45rem);font-weight:700;color:var(--navy);margin:0 0 20px;line-height:1.35}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts button{font:inherit;font-size:1.1rem;font-weight:800;padding:20px 10px;border-radius:14px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.opts button:hover:not([disabled]){background:var(--mint)}
+.opts button[disabled]{cursor:default}
+.opts button.right{background:#e1f4ea;border-color:#1f7a4d;color:#1f6040}
+.opts button.wrong{background:#fbe9e7;border-color:#b3261e;color:#8c1d18}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px;background:var(--mint)}
+.fb b{display:block;font-size:1.05rem;margin-bottom:4px}
+.fb.ok b{color:#1f6040}.fb.no b{color:#8c1d18}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;background:var(--navy);color:#fff;cursor:pointer;margin-top:16px}
+.btn.alt{background:var(--teal)}
+.hidden{display:none!important}
+.score{font-size:3.2rem;font-weight:800;color:var(--navy);line-height:1}
+.score small{font-size:1.2rem;color:var(--muted)}
+.lvl{font-size:1.2rem;font-weight:800;color:var(--cyan);margin:8px 0 6px}
+.review{list-style:none;padding:0;margin:16px 0 0}
+.review li{border-top:1px solid var(--line);padding:10px 0;font-size:.9rem}
+.review .t{font-weight:800}.review .t.ok{color:#1f6040}.review .t.no{color:#8c1d18}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--navy);border-radius:10px}
+label{font-weight:700;font-size:.9rem;color:var(--navy);display:block;margin-bottom:4px}
+.note{background:var(--mint);border-radius:12px;padding:12px 16px;color:var(--dteal);font-weight:600;font-size:.9rem;margin-top:14px}
+.logos{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 28px;margin-top:10px}
+.logos img{height:38px;width:auto}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="kick">AIE401 Session 2 quiz</div>
+<h1>AI ethics: fact or fiction?</h1>
+<p>Ten quick questions. Tap Fact or Fiction, see the answer, and keep your score.</p>
+</div></header>
+<main class="wrap">
+<section class="card" id="start">
+  <label for="nm">Your first name or a team name (optional)</label>
+  <input type="text" id="nm" autocomplete="off" maxlength="40">
+  <button class="btn" id="go">Start the quiz</button>
+  <p class="note">Nothing you enter here leaves your device.</p>
+</section>
+<section class="card hidden" id="play" aria-live="polite">
+  <div class="meta"><span id="qn">Question 1 of 10</span><span id="sc">Score 0</span></div>
+  <div class="track"><span id="bar"></span></div>
+  <p class="q" id="qt"></p>
+  <div class="opts"><button id="bF" data-v="1">Fact</button><button id="bX" data-v="0">Fiction</button></div>
+  <div class="fb hidden" id="fb"><b id="fbh"></b><span id="fbt"></span></div>
+  <button class="btn hidden" id="nx">Next question</button>
+</section>
+<section class="card hidden" id="end">
+  <div class="score" id="fs"></div>
+  <div class="lvl" id="fl"></div>
+  <p id="fm"></p>
+  <p class="note">Post your score in the Teams chat. Bragging rights for the top score.</p>
+  <button class="btn alt" id="again">Play again</button>
+  <ul class="review" id="rv"></ul>
+</section>
+<div class="logos">
+  <img src="../../assets/logos/logo_bfc_group.png" alt="B&amp;FC Group">
+  <img src="../../assets/logos/logo_bfc_college.png" alt="Blackpool and The Fylde College">
+  <img src="../../assets/logos/soc.png" alt="Blackpool School of Computing">
+  <img src="../../assets/logos/logo_iot.png" alt="Lancashire and Cumbria Institute of Technology">
+</div>
+</main>
+<script>
+const Q=[{"q": "AI detection tools can reliably tell whether a learner used AI.", "a": false, "e": "OpenAI withdrew its own AI text classifier in 2023 because of low accuracy, and studies have found detectors more likely to flag writing by non native English speakers."}, {"q": "Generative AI can invent references that look real but do not exist.", "a": true, "e": "These are often called hallucinations. Every reference AI gives you needs checking."}, {"q": "Pasting a learner's named work into a free chatbot is fine, as long as you delete the chat afterwards.", "a": false, "e": "It is personal data, so UK GDPR applies, and some free tools use what you type to train future models."}, {"q": "The EU AI Act treats AI used to evaluate learning outcomes as high risk.", "a": true, "e": "Education is one of the high risk areas in the Act, with extra requirements including human oversight."}, {"q": "Bias in AI only comes from the people who write the code.", "a": false, "e": "Bias mostly comes from the data a model learns from, and can creep in at every stage, from data to deployment."}, {"q": "UNESCO's 2023 guidance on generative AI in education suggests a minimum age of 13 for using these tools in the classroom.", "a": true, "e": "UNESCO's Guidance for generative AI in education and research proposes 13 as a minimum age."}, {"q": "JCQ treats misuse of AI in assessments as malpractice.", "a": true, "e": "JCQ guidance says learners must acknowledge AI use, and misuse can lead to sanctions."}, {"q": "Using AI has no environmental cost.", "a": false, "e": "Training and running large models uses significant electricity, and water to cool data centres."}, {"q": "In the UK, AI generated work can never be protected by copyright.", "a": false, "e": "UK law has a provision for computer generated works, though it is under review and the law differs around the world."}, {"q": "A good AI policy is something you write once and leave alone.", "a": false, "e": "AI changes quickly, so a good policy has a regular review cycle built in."}];
+let i=0,score=0,ans=[],name="";
+const $=id=>document.getElementById(id);
+function show(){const q=Q[i];$("qn").textContent="Question "+(i+1)+" of "+Q.length;$("sc").textContent="Score "+score;
+ $("bar").style.width=(i/Q.length*100)+"%";$("qt").textContent=q.q;
+ ["bF","bX"].forEach(b=>{const e=$(b);e.disabled=false;e.className=""});$("fb").classList.add("hidden");$("nx").classList.add("hidden");$("bF").focus();}
+function pick(v){const q=Q[i],ok=(v===q.a);if(ok)score++;ans.push(ok);
+ $("bF").disabled=$("bX").disabled=true;
+ $(q.a?"bF":"bX").className="right";if(!ok)$(v?"bF":"bX").className="wrong";
+ const fb=$("fb");fb.className="fb "+(ok?"ok":"no");$("fbh").textContent=(ok?"Correct, it's ":"Not quite, it's ")+(q.a?"fact.":"fiction.");$("fbt").textContent=q.e;
+ $("sc").textContent="Score "+score;$("nx").textContent=i===Q.length-1?"See my score":"Next question";$("nx").classList.remove("hidden");$("nx").focus();}
+function end(){$("play").classList.add("hidden");$("end").classList.remove("hidden");
+ $("fs").innerHTML=score+"<small> / "+Q.length+"</small>";
+ const l=score>=9?"AI ethics expert":score>=7?"Well informed":score>=5?"Getting there":"Plenty to explore";
+ $("fl").textContent=(name?name+", ":"")+l;
+ $("fm").textContent=score>=7?"A strong score. Use it to help colleagues who are less sure.":"Every question here links to something we explore this afternoon, so you are in the right place.";
+ $("rv").innerHTML=Q.map((q,k)=>'<li><span class="t '+(ans[k]?'ok':'no')+'">'+(k+1)+'. '+(q.a?'Fact':'Fiction')+(ans[k]?', you got it':', missed')+'</span><br>'+q.q.replace(/</g,"&lt;")+'</li>').join("");
+ try{localStorage.setItem("aie401-quiz-best",Math.max(score,+localStorage.getItem("aie401-quiz-best")||0))}catch(e){}}
+$("go").onclick=()=>{name=$("nm").value.trim();$("start").classList.add("hidden");$("play").classList.remove("hidden");show()};
+$("bF").onclick=()=>pick(true);$("bX").onclick=()=>pick(false);
+$("nx").onclick=()=>{i++;if(i<Q.length)show();else end()};
+$("again").onclick=()=>{i=0;score=0;ans=[];$("end").classList.add("hidden");$("play").classList.remove("hidden");show()};
+</script>
+</body>
+</html>
